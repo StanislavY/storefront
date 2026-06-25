@@ -1,0 +1,32 @@
+# Node
+node_modules/
+.npm/
+.pnpm-store/
+
+# Build artifacts
+.next/
+out/
+dist/
+coverage/
+test-results/
+*.tsbuildinfo
+
+# Env
+.env
+.env.*
+
+# IDE/editor
+.vscode/
+.idea/
+.DS_Store
+
+# Docs (handoff cleanup — internal documentation not for the customer)
+docs/
+*.md
+
+# Stage deploy (handoff cleanup)
+docker-compose.stage.yml
+docker/stage/
+Makefile
+
+!.env.example

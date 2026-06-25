@@ -1,0 +1,10 @@
+node_modules
+.next
+test-results
+playwright-report
+coverage
+pnpm-store
+docs
+*.md
+docker-compose.stage.yml
+docker/stage

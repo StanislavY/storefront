@@ -1,0 +1,24 @@
+name: postamat-storefront-web
+
+services:
+  storefront-web:
+    build:
+      context: .
+      dockerfile: docker/dev/Dockerfile
+    restart: unless-stopped
+    working_dir: /workspace
+    command: ["bash", "-lc", "./scripts/start_web.sh"]
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      STOREFRONT_WEB_PORT: ${STOREFRONT_WEB_PORT:-3200}
+      NODE_ENV: ${NODE_ENV:-development}
+      CORE_API_BASE_URL: ${CORE_API_BASE_URL:-http://host.docker.internal:8080}
+      NEXT_PUBLIC_CORE_API_BASE_URL: ${NEXT_PUBLIC_CORE_API_BASE_URL:-http://host.docker.internal:8080}
+    volumes:
+      - .:/workspace
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "${STOREFRONT_WEB_PORT:-3200}:3200"
